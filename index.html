@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#101b21"><title>PROJECT FIRE · 零点战场</title>
+<meta name="description" content="原创科幻第一人称 3D 战术竞技场">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="零点战场">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+<main id="game">
+<canvas id="scene" aria-label="3D 战场"></canvas><div class="vignette"></div>
+<div id="hurt"></div><div id="flash"></div>
+<section id="hud" class="hidden">
+<div class="topbar">
+<div class="team"><span class="team-icon">◆</span><strong id="wins">0</strong></div>
+<div class="round-display"><small id="round">第 1 回合</small><b id="clock">2:00</b><span id="objective">消灭训练机器人</span></div>
+<div class="team enemy"><strong id="losses">0</strong><span class="team-icon">◆</span></div>
+</div>
+<div class="upper-left"><div class="map-wrap"><canvas id="map" width="180" height="180"></canvas><span>零点港 / OUTPOST</span></div><div class="alive"><b id="remaining">5</b> 敌方存活</div></div>
+<div class="upper-right"><button id="pause" aria-label="暂停">Ⅱ</button><div id="feed"></div></div>
+<div id="crosshair"><i></i><i></i><i></i><i></i><em></em></div><div id="hitmarker">✕</div>
+<div id="notices"></div>
+<div class="bottomhud"><div class="health"><span class="hud-label">生命值</span><div><span class="plus">✚</span><strong id="hp">100</strong></div><div class="hp-track"><i id="hpbar"></i></div></div>
+<div class="skills"><button id="skillQ" class="skill"><span>◉</span><small>Q / 雾幕</small><i>1</i></button><button id="skillE" class="skill"><span>✳</span><small>E / 脉冲</small><i>1</i></button><button id="skillF" class="skill"><span>»</span><small>F / 冲刺</small><i>1</i></button></div>
+<div class="ammo"><span class="hud-label" id="gunname">ARC-9 · 量子步枪</span><div><strong id="ammo">24</strong><span> / <b id="reserve">96</b></span></div><button id="reload" class="small-action">R 换弹</button><button id="swap" class="small-action">1 / 2 切换</button></div></div>
+<div id="touch"><div id="joystick"><div id="stick"></div></div><div class="touch-actions"><button id="jump">跳跃</button><button id="fire">射击</button></div></div>
+</section>
+<div id="home" class="screen">
+<div class="intro">
+<div class="brand"><span class="logo">F<span>+</span></span> PROJECT FIRE</div>
+<div class="status"><span></span> 战术训练系统在线</div>
+<h1>零点<br>战场<span>.</span></h1>
+<p class="tagline">突破防线。掌控交锋。</p>
+<p class="description">进入零点港，与智能机器人进行原创科幻战术竞技。运用掩体、瞄准与技能，拿下三个回合。</p>
+<div class="mode"><span>◆</span><div><b>单人作战</b><small>零点港 · 机器人挑战</small></div><span class="mode-tag">3D FPS</span></div>
+<label for="difficulty">训练难度</label><div class="difficulty"><button data-diff="0">入门</button><button data-diff="1" class="selected">标准</button><button data-diff="2">精英</button></div>
+<button class="primary" id="start">开始作战 <span>▶</span></button>
+<div class="app-tools"><button id="install-app" type="button">添加到主屏幕</button><span id="pwa-status">首次启动需联网</span></div>
+<div class="controls desktop-guide"><b>WASD</b>移动 <b>鼠标</b>瞄准/射击 <b>空格</b>跳跃<br><b>R</b>换弹 <b>1/2</b>武器 <b>Q/E/F</b>技能</div>
+<div class="controls mobile-guide">左侧摇杆移动 · 拖动右侧视野瞄准 · 点击射击<br>横屏体验更佳</div>
+</div>
+<div class="scene-caption"><strong>OUTPOST 07</strong><span>训练场 · 零点港</span></div>
+</div>
+<div id="modal" class="modal hidden"><div class="panel"><div class="brand">PROJECT FIRE</div><h2 id="modal-title">训练暂停</h2><p id="modal-desc">调整状态，随时返回战场。</p><div id="result" class="result hidden"></div><button id="continue" class="primary">继续作战</button><button id="exit" class="secondary">返回大厅</button></div></div>
+<div id="pwa-panel" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pwa-title"><div class="panel pwa-panel">
+<div class="brand">PROJECT FIRE</div><h2 id="pwa-title">安装零点战场</h2>
+<p id="install-guide"></p><button id="native-install" class="primary hidden">安装游戏</button>
+<div class="pwa-info"><b>离线游戏</b><p id="pwa-panel-status"></p></div>
+<div class="pwa-info"><b>本机战绩</b><p id="pwa-record"></p><small>训练难度与完赛记录保存在此设备。清除浏览器数据可能会丢失记录和离线文件。</small></div>
+<button id="pwa-refresh" class="secondary hidden">刷新加载新版</button>
+<button id="pwa-close" class="secondary">关闭</button></div></div>
+<div id="error" class="modal hidden"><div class="panel"><h2>无法开启 3D 渲染</h2><p>请使用支持 WebGL 的 Safari 或 Chrome 浏览器打开游戏。</p></div></div>
+</main><script src="pwa.js?v=4"></script><script src="game.js?v=4"></script></body></html>
